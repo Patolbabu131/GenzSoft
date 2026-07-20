@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GenzSoft — Websites Built to Bring In Business</title>
+<meta name="description" content="GenzSoft designs and builds fast, high-converting websites and landing pages for manufacturers, traders, clinics, real estate, education and more.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#12211F',
+          paper: '#FFFFFF',
+          teal: { DEFAULT:'#0D3B3A', dark:'#082524' },
+          amber: { DEFAULT:'#E3A23B', dark:'#C4842A' },
+          sage: '#6E9A79',
+          mist: '#F1F4F2'
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"','sans-serif'],
+          body: ['Inter','sans-serif'],
+          mono: ['"JetBrains Mono"','monospace']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif}
+  .font-display{font-family:'Space Grotesk',sans-serif}
+  .font-mono{font-family:'JetBrains Mono',monospace}
+  ::selection{background:#E3A23B;color:#0D3B3A}
+
+  .browser-frame{
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 30px 60px -20px rgba(13,59,58,0.35), 0 0 0 1px rgba(13,59,58,0.06);
+    overflow:hidden;
+  }
+  .browser-bar{
+    background:#0D3B3A;
+    padding:10px 14px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;}
+
+  @keyframes floatSlow{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+  }
+  .float{animation:floatSlow 5s ease-in-out infinite}
+
+  .tab-btn.active{
+    background:#0D3B3A;
+    color:#fff;
+  }
+  .tab-btn.active .tab-dot{background:#E3A23B}
+
+  @media (prefers-reduced-motion: reduce){
+    .float{animation:none}
+  }
+</style>
+</head>
+<body class="bg-paper text-ink antialiased">
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-ink/5">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+    <a href="#" class="font-display font-700 text-xl tracking-tight text-teal">
+      Genz<span class="text-amber">Soft</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink/70">
+      <a href="#services" class="hover:text-teal transition">Services</a>
+      <a href="#industries" class="hover:text-teal transition">Industries</a>
+      <a href="#contact" class="hover:text-teal transition">Contact</a>
+    </nav>
+    <a href="https://wa.me/919484464841" target="_blank" rel="noopener"
+       class="inline-flex items-center gap-2 bg-teal text-white text-sm font-semibold px-4 py-2.5 rounded-full hover:bg-teal-dark transition">
+      Get Free Consultation
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-24 lg:pt-24 lg:pb-32 grid lg:grid-cols-2 gap-16 items-center">
+    <div>
+      <p class="font-mono text-xs tracking-widest uppercase text-sage mb-5">Web Design & Development Agency</p>
+      <h1 class="font-display font-700 text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-tight text-teal">
+        Professional Websites That Help Your Business Grow
+      </h1>
+      <p class="mt-6 text-lg text-ink/70 leading-relaxed max-w-xl">
+        We design and develop modern, responsive, high-converting websites and landing pages for businesses of every size — startups, traders, manufacturers, clinics, and service providers.
+      </p>
+        
+      <div class="mt-9 flex flex-wrap gap-4">
+        <a href="https://wa.me/919484464841" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-amber text-teal-dark font-semibold px-6 py-3.5 rounded-full hover:bg-amber-dark hover:text-white transition shadow-lg shadow-amber/20">
+          🟢 Get Free Consultation
+        </a>
+     
+      </div>
+      <div class="mt-10 flex items-center gap-6 text-sm text-ink/60">
+        <span class="flex gap-0.5 text-amber">★★★★★</span>
+        <span class="font-mono text-xs">Fast · Modern · Mobile Friendly · SEO Optimized</span>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="browser-frame float">
+        <div class="browser-bar">
+          <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+        </div>
+        <div class="p-6 bg-mist">
+          <div class="h-3 w-24 bg-teal/20 rounded-full mb-4"></div>
+          <div class="h-6 w-3/4 bg-teal/80 rounded mb-3"></div>
+          <div class="h-3 w-full bg-ink/10 rounded mb-2"></div>
+          <div class="h-3 w-5/6 bg-ink/10 rounded mb-5"></div>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="h-16 bg-white rounded-lg border border-ink/5"></div>
+            <div class="h-16 bg-white rounded-lg border border-ink/5"></div>
+            <div class="h-16 bg-white rounded-lg border border-ink/5"></div>
+          </div>
+          <div class="mt-5 h-9 w-32 bg-amber rounded-full"></div>
+        </div>
+      </div>
+      <div class="absolute -bottom-6 -left-6 bg-teal text-white rounded-2xl px-5 py-4 shadow-xl hidden sm:block">
+        <p class="font-display text-2xl font-700 leading-none">&lt;1s</p>
+        <p class="font-mono text-[10px] tracking-widest uppercase mt-1 text-white/70">Load Time</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="bg-mist py-24">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <p class="font-mono text-xs tracking-widest uppercase text-sage mb-3">What We Build</p>
+    <h2 class="font-display font-700 text-3xl sm:text-4xl text-teal max-w-2xl">We Build Websites For Every Industry</h2>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Service Card Template -->
+      <div class="bg-white rounded-2xl p-7 border border-ink/5 hover:border-amber/50 hover:shadow-xl hover:shadow-teal/5 transition">
+        <div class="w-11 h-11 rounded-xl bg-teal/10 flex items-center justify-center text-teal font-display font-700">B</div>
+        <h3 class="font-display font-600 text-lg mt-5 text-teal">Business Websites</h3>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Professional websites that build trust and showcase your business.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-7 border border-ink/5 hover:border-amber/50 hover:shadow-xl hover:shadow-teal/5 transition">
+        <div class="w-11 h-11 rounded-xl bg-teal/10 flex items-center justify-center text-teal font-display font-700">L</div>
+        <h3 class="font-display font-600 text-lg mt-5 text-teal">Landing Pages</h3>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">High-converting landing pages for ads, products, and lead generation.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-7 border border-ink/5 hover:border-amber/50 hover:shadow-xl hover:shadow-teal/5 transition">
+        <div class="w-11 h-11 rounded-xl bg-teal/10 flex items-center justify-center text-teal font-display font-700">M</div>
+        <h3 class="font-display font-600 text-lg mt-5 text-teal">Manufacturing Companies</h3>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Factory, industrial, engineering, and production company websites.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-7 border border-ink/5 hover:border-amber/50 hover:shadow-xl hover:shadow-teal/5 transition">
+        <div class="w-11 h-11 rounded-xl bg-teal/10 flex items-center justify-center text-teal font-display font-700">T</div>
+        <h3 class="font-display font-600 text-lg mt-5 text-teal">Trading Businesses</h3>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Importer, exporter, wholesale, distributor, and retail business websites.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-7 border border-ink/5 hover:border-amber/50 hover:shadow-xl hover:shadow-teal/5 transition">
+        <div class="w-11 h-11 rounded-xl bg-teal/10 flex items-center justify-center text-teal font-display font-700">H</div>
+        <h3 class="font-display font-600 text-lg mt-5 text-teal">Medical & Healthcare</h3>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Hospitals, clinics, doctors, diagnostic centers, pharmacies, and laboratories.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-7 border border-ink/5 hover:border-amber/50 hover:shadow-xl hover:shadow-teal/5 transition">
+        <div class="w-11 h-11 rounded-xl bg-teal/10 flex items-center justify-center text-teal font-display font-700">R</div>
+        <h3 class="font-display font-600 text-lg mt-5 text-teal">Real Estate</h3>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Builders, property consultants, and real estate agencies.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-7 border border-ink/5 hover:border-amber/50 hover:shadow-xl hover:shadow-teal/5 transition">
+        <div class="w-11 h-11 rounded-xl bg-teal/10 flex items-center justify-center text-teal font-display font-700">E</div>
+        <h3 class="font-display font-600 text-lg mt-5 text-teal">Education</h3>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Schools, coaching institutes, colleges, and online learning platforms.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-7 border border-ink/5 hover:border-amber/50 hover:shadow-xl hover:shadow-teal/5 transition">
+        <div class="w-11 h-11 rounded-xl bg-teal/10 flex items-center justify-center text-teal font-display font-700">C</div>
+        <h3 class="font-display font-600 text-lg mt-5 text-teal">Restaurants & Cafés</h3>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Menu-led websites with online ordering and reservation links.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRY DEMO SWITCHER (signature interactive element) -->
+<section id="industries" class="py-24">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <p class="font-mono text-xs tracking-widest uppercase text-sage mb-3">Live Demo Previews</p>
+    <h2 class="font-display font-700 text-3xl sm:text-4xl text-teal max-w-2xl">See What Your Industry's Site Could Look Like</h2>
+    <p class="mt-4 text-ink/60 max-w-xl">Tap an industry below — the preview updates instantly with a sample layout built for that business type.</p>
+
+    <div id="tabs" class="mt-10 flex flex-wrap gap-2">
+      <!-- tab buttons injected/declared below -->
+      <button data-key="manufacturing" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium bg-mist text-ink/70 transition">
+        <span class="tab-dot w-1.5 h-1.5 rounded-full bg-ink/30"></span>Manufacturing
+      </button>
+      <button data-key="trading" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium bg-mist text-ink/70 transition">
+        <span class="tab-dot w-1.5 h-1.5 rounded-full bg-ink/30"></span>Trading
+      </button>
+      <button data-key="medical" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium bg-mist text-ink/70 transition">
+        <span class="tab-dot w-1.5 h-1.5 rounded-full bg-ink/30"></span>Medical
+      </button>
+      <button data-key="realestate" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium bg-mist text-ink/70 transition">
+        <span class="tab-dot w-1.5 h-1.5 rounded-full bg-ink/30"></span>Real Estate
+      </button>
+      <button data-key="education" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium bg-mist text-ink/70 transition">
+        <span class="tab-dot w-1.5 h-1.5 rounded-full bg-ink/30"></span>Education
+      </button>
+      <button data-key="restaurant" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium bg-mist text-ink/70 transition">
+        <span class="tab-dot w-1.5 h-1.5 rounded-full bg-ink/30"></span>Restaurant
+      </button>
+    </div>
+
+    <div class="mt-8 browser-frame">
+      <div class="browser-bar">
+        <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+        <span id="urlbar" class="ml-3 font-mono text-[11px] text-white/50 truncate">genzsoft.com/manufacturing-demo</span>
+      </div>
+      <div id="preview" class="p-8 sm:p-10 min-h-[340px] transition-colors duration-300"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="bg-teal py-16">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid sm:grid-cols-4 gap-8 text-center">
+    <div>
+      <p class="font-display text-3xl font-700 text-white">&lt;1s</p>
+      <p class="font-mono text-[11px] tracking-widest uppercase text-white/50 mt-1">Page Load</p>
+    </div>
+    <div>
+      <p class="font-display text-3xl font-700 text-white">100%</p>
+      <p class="font-mono text-[11px] tracking-widest uppercase text-white/50 mt-1">Mobile Responsive</p>
+    </div>
+    <div>
+      <p class="font-display text-3xl font-700 text-white">SEO</p>
+      <p class="font-mono text-[11px] tracking-widest uppercase text-white/50 mt-1">Optimized Builds</p>
+    </div>
+    <div>
+      <p class="font-display text-3xl font-700 text-white">8+</p>
+      <p class="font-mono text-[11px] tracking-widest uppercase text-white/50 mt-1">Industries Served</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section id="contact" class="py-24">
+  <div class="max-w-4xl mx-auto px-6 lg:px-10 text-center">
+    <h2 class="font-display font-700 text-3xl sm:text-4xl text-teal">Ready to Grow Your Business Online?</h2>
+    <p class="mt-4 text-ink/60 max-w-xl mx-auto">Tell us about your business on WhatsApp and we'll get back with a free consultation and quote.</p>
+    <a href="https://wa.me/919484464841" target="_blank" rel="noopener"
+       class="mt-8 inline-flex items-center gap-2 bg-amber text-teal-dark font-semibold px-8 py-4 rounded-full hover:bg-amber-dark hover:text-white transition shadow-lg shadow-amber/20 text-lg">
+      🟢 Get Free Consultation on WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer class="border-t border-ink/5 py-10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="font-display font-700 text-teal">Genz<span class="text-amber">Soft</span></p>
+    <p class="text-sm text-ink/50">© 2026 GenzSoft. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const demos = {
+  manufacturing: {
+    url: 'genzsoft.com/manufacturing-demo',
+    bg: 'bg-[#111827]', text:'text-white',
+    title:'Precision Engineering Pvt. Ltd.',
+    sub:'ISO 9001 Certified · Industrial Component Manufacturing',
+    cta:'Request Quote', accent:'bg-amber text-teal-dark'
+  },
+  trading: {
+    url:'genzsoft.com/trading-demo',
+    bg:'bg-[#F1F4F2]', text:'text-teal',
+    title:'Orient Global Traders',
+    sub:'Import · Export · Wholesale Distribution',
+    cta:'Get Price List', accent:'bg-teal text-white'
+  },
+  medical: {
+    url:'genzsoft.com/clinic-demo',
+    bg:'bg-white', text:'text-teal',
+    title:'CareWell Multispecialty Clinic',
+    sub:'Book appointments · Diagnostic services · 24/7 support',
+    cta:'Book Appointment', accent:'bg-sage text-white'
+  },
+  realestate:{
+    url:'genzsoft.com/realestate-demo',
+    bg:'bg-[#0D3B3A]', text:'text-white',
+    title:'Skyline Realty & Builders',
+    sub:'Residential & Commercial Properties',
+    cta:'Schedule Site Visit', accent:'bg-amber text-teal-dark'
+  },
+  education:{
+    url:'genzsoft.com/education-demo',
+    bg:'bg-[#F1F4F2]', text:'text-teal',
+    title:'Bright Path Coaching Institute',
+    sub:'Classroom & Online Courses · Expert Faculty',
+    cta:'Enroll Now', accent:'bg-teal text-white'
+  },
+  restaurant:{
+    url:'genzsoft.com/restaurant-demo',
+    bg:'bg-[#1A1A1A]', text:'text-white',
+    title:'Spice Route Kitchen',
+    sub:'Dine-in · Takeaway · Online Ordering',
+    cta:'View Menu', accent:'bg-amber text-teal-dark'
+  }
+};
+
+function renderDemo(key){
+  const d = demos[key];
+  document.getElementById('urlbar').textContent = d.url;
+  const preview = document.getElementById('preview');
+  preview.className = 'p-8 sm:p-10 min-h-[340px] transition-colors duration-300 ' + d.bg;
+  preview.innerHTML = `
+    <div class="max-w-md">
+      <div class="h-2 w-16 rounded-full ${d.text} opacity-30 mb-4" style="background:currentColor"></div>
+      <h3 class="font-display font-700 text-2xl sm:text-3xl ${d.text}">${d.title}</h3>
+      <p class="mt-3 text-sm ${d.text} opacity-70">${d.sub}</p>
+      <div class="mt-6 inline-flex items-center gap-2 ${d.accent} font-semibold text-sm px-5 py-2.5 rounded-full">${d.cta}</div>
+      <div class="mt-8 grid grid-cols-3 gap-3">
+        <div class="h-14 rounded-lg ${d.text} opacity-10" style="background:currentColor"></div>
+        <div class="h-14 rounded-lg ${d.text} opacity-10" style="background:currentColor"></div>
+        <div class="h-14 rounded-lg ${d.text} opacity-10" style="background:currentColor"></div>
+      </div>
+    </div>
+  `;
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderDemo(btn.dataset.key);
+  });
+});
+
+renderDemo('manufacturing');
+</script>
+
+</body>
+</html>

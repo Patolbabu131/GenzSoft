@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precision Engineering Pvt. Ltd. — CNC Machined Components</title>
+<meta name="description" content="ISO 9001 certified manufacturer of precision-machined shafts, bearings, valves, gears and fabricated assemblies. Full spec sheets and CAD data on every part.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          graphite: { DEFAULT:'#1C2226', deep:'#12161A' },
+          steel: { DEFAULT:'#3E5C74', light:'#6C89A0' },
+          safety: { DEFAULT:'#E2571C', dark:'#B8420F' },
+          paper: '#F4F2ED',
+          line: '#D8D3C6'
+        },
+        fontFamily: {
+          display: ['"Barlow Condensed"','sans-serif'],
+          body: ['Inter','sans-serif'],
+          mono: ['"JetBrains Mono"','monospace']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif}
+  .font-display{font-family:'Barlow Condensed',sans-serif; letter-spacing:.01em;}
+  .font-mono{font-family:'JetBrains Mono',monospace}
+  ::selection{background:#E2571C;color:#fff}
+
+  /* Blueprint grid backdrop */
+  .blueprint{
+    background-image:
+      linear-gradient(rgba(62,92,116,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(62,92,116,0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .blueprint-dark{
+    background-color:#12161A;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  /* corner crop marks used on spec cards */
+  .crop-marks{ position:relative; }
+  .crop-marks::before, .crop-marks::after{
+    content:''; position:absolute; width:10px; height:10px;
+    border-color:#3E5C74; opacity:.55;
+  }
+  .crop-marks::before{ top:8px; left:8px; border-top:1.5px solid; border-left:1.5px solid; }
+  .crop-marks::after{ bottom:8px; right:8px; border-bottom:1.5px solid; border-right:1.5px solid; }
+  .crop-tr{ position:absolute; top:8px; right:8px; width:10px; height:10px; border-top:1.5px solid; border-right:1.5px solid; border-color:#3E5C74; opacity:.55;}
+  .crop-bl{ position:absolute; bottom:8px; left:8px; width:10px; height:10px; border-bottom:1.5px solid; border-left:1.5px solid; border-color:#3E5C74; opacity:.55;}
+
+  .spec-panel{
+    max-height:0; overflow:hidden;
+    transition: max-height .38s ease;
+  }
+  .spec-panel.open{ max-height:600px; }
+
+  .rotate-open{ transition: transform .3s ease; }
+  .spec-panel.open ~ .card-toggle .rotate-open,
+  .card.open .rotate-open{ transform: rotate(45deg); }
+
+  .filter-btn.active{
+    background:#1C2226; color:#F4F2ED; border-color:#1C2226;
+  }
+  .filter-btn.active .fdot{ background:#E2571C; }
+
+  .part-icon{ stroke:#3E5C74; }
+  .card:hover .part-icon{ stroke:#E2571C; }
+
+  @keyframes drift{
+    0%{ background-position: 0 0; }
+    100%{ background-position: 220px 220px; }
+  }
+  .drift{ animation: drift 40s linear infinite; }
+  @media (prefers-reduced-motion: reduce){ .drift{ animation:none; } }
+</style>
+</head>
+<body class="bg-paper text-graphite antialiased">
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-graphite/10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+    <a href="#" class="font-display font-700 text-2xl tracking-tight text-graphite">
+      PRECISION <span class="text-safety">ENGINEERING</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-graphite/70 font-display text-[1.05rem] tracking-wide uppercase">
+      <a href="#catalog" class="hover:text-safety transition">Product Catalog</a>
+      <a href="#capabilities" class="hover:text-safety transition">Capabilities</a>
+      <a href="#certs" class="hover:text-safety transition">Certifications</a>
+      <a href="#contact" class="hover:text-safety transition">Contact</a>
+    </nav>
+    <a href="https://wa.me/919484464841" target="_blank" rel="noopener"
+       class="inline-flex items-center gap-2 bg-graphite text-paper text-sm font-semibold px-4 py-2.5 rounded hover:bg-safety transition">
+      Request a Quote
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative overflow-hidden blueprint-dark">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-20 lg:pt-24 lg:pb-24 grid lg:grid-cols-[1.1fr_1fr] gap-16 items-center">
+    <div>
+      <p class="font-mono text-xs tracking-[0.25em] uppercase text-steel-light mb-5">ISO 9001:2015 · Est. 2009 · Ahmedabad, India</p>
+      <h1 class="font-display font-700 text-5xl sm:text-6xl lg:text-[4rem] leading-[0.98] tracking-tight text-paper">
+        Every part we ship<br>has a spec sheet<br>you can trust.
+      </h1>
+      <p class="mt-6 text-lg text-paper/60 leading-relaxed max-w-lg">
+        We machine, cast, and fabricate industrial components to tolerance — then publish full technical drawings, materials, and certifications for every product in our catalog, before you ever ask.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-4">
+        <a href="#catalog"
+           class="inline-flex items-center gap-2 bg-safety text-white font-semibold px-6 py-3.5 rounded hover:bg-safety-dark transition">
+          Browse the Catalog ↓
+        </a>
+        <a href="https://wa.me/919484464841" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 border border-paper/25 text-paper font-semibold px-6 py-3.5 rounded hover:border-paper/60 transition">
+          Talk to an Engineer
+        </a>
+      </div>
+    </div>
+
+    <div class="relative hidden lg:block">
+      <svg viewBox="0 0 360 360" class="w-full h-auto opacity-90">
+        <circle cx="180" cy="180" r="140" fill="none" stroke="#3E5C74" stroke-width="1" stroke-dasharray="2 6"/>
+        <circle cx="180" cy="180" r="90" fill="none" stroke="#3E5C74" stroke-width="1"/>
+        <g stroke="#E2571C" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <circle cx="180" cy="180" r="34"/>
+          <circle cx="180" cy="180" r="10" fill="#E2571C"/>
+          <g id="teeth"></g>
+        </g>
+        <script>
+        </script>
+        <g stroke="#6C89A0" stroke-width="1.4" fill="none">
+          <line x1="20" y1="180" x2="60" y2="180"/>
+          <line x1="300" y1="180" x2="340" y2="180"/>
+          <line x1="180" y1="20" x2="180" y2="60"/>
+          <line x1="180" y1="300" x2="180" y2="340"/>
+        </g>
+        <text x="180" y="330" text-anchor="middle" fill="#6C89A0" font-family="JetBrains Mono" font-size="11">Ø180.00 ±0.02mm</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="bg-graphite py-6 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-6 text-paper/50 font-mono text-xs tracking-widest uppercase">
+    <span>ISO 9001:2015 Certified</span>
+    <span>±0.005mm Tolerance Capability</span>
+    <span>CAD / STEP Files On Request</span>
+    <span>48-Hour Quote Turnaround</span>
+    <span>Exports to 12 Countries</span>
+  </div>
+</section>
+
+<!-- PRODUCT CATALOG — the core feature -->
+<section id="catalog" class="py-24 blueprint">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <div>
+        <p class="font-mono text-xs tracking-widest uppercase text-steel mb-3">Product Catalog</p>
+        <h2 class="font-display font-700 text-4xl sm:text-5xl text-graphite max-w-2xl leading-[1.02]">
+          See exactly what you're ordering — <span class="text-safety">before</span> you order it.
+        </h2>
+        <p class="mt-4 text-graphite/60 max-w-xl">Every listing opens into a full spec sheet: material, tolerance, finish, certification and load rating. No guessing, no back-and-forth emails for a datasheet.</p>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div id="filters" class="mt-10 flex flex-wrap gap-2">
+      <button data-filter="all" class="filter-btn active flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium border border-graphite/15 bg-white text-graphite/70 transition">
+        <span class="fdot w-1.5 h-1.5 rounded-full bg-graphite/30"></span>All Products
+      </button>
+      <button data-filter="shafts" class="filter-btn flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium border border-graphite/15 bg-white text-graphite/70 transition">
+        <span class="fdot w-1.5 h-1.5 rounded-full bg-graphite/30"></span>Shafts &amp; Bearings
+      </button>
+      <button data-filter="valves" class="filter-btn flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium border border-graphite/15 bg-white text-graphite/70 transition">
+        <span class="fdot w-1.5 h-1.5 rounded-full bg-graphite/30"></span>Valves &amp; Fittings
+      </button>
+      <button data-filter="gears" class="filter-btn flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium border border-graphite/15 bg-white text-graphite/70 transition">
+        <span class="fdot w-1.5 h-1.5 rounded-full bg-graphite/30"></span>Gears &amp; Assemblies
+      </button>
+      <button data-filter="fabrication" class="filter-btn flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium border border-graphite/15 bg-white text-graphite/70 transition">
+        <span class="fdot w-1.5 h-1.5 rounded-full bg-graphite/30"></span>Fabrication
+      </button>
+    </div>
+
+    <!-- Grid -->
+    <div id="product-grid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities" class="py-24 bg-graphite blueprint-dark">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <p class="font-mono text-xs tracking-widest uppercase text-steel-light mb-3">Capabilities</p>
+    <h2 class="font-display font-700 text-4xl sm:text-5xl text-paper max-w-2xl leading-[1.02]">What we run in-house</h2>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 rounded overflow-hidden">
+      <div class="bg-graphite p-7">
+        <p class="font-mono text-xs text-safety">01</p>
+        <h3 class="font-display font-600 text-xl mt-3 text-paper">CNC Turning &amp; Milling</h3>
+        <p class="mt-2 text-sm text-paper/50 leading-relaxed">5-axis machining centers, tolerances to ±0.005mm.</p>
+      </div>
+      <div class="bg-graphite p-7">
+        <p class="font-mono text-xs text-safety">02</p>
+        <h3 class="font-display font-600 text-xl mt-3 text-paper">Sheet Metal Fabrication</h3>
+        <p class="mt-2 text-sm text-paper/50 leading-relaxed">Laser cutting, CNC bending, welded assemblies.</p>
+      </div>
+      <div class="bg-graphite p-7">
+        <p class="font-mono text-xs text-safety">03</p>
+        <h3 class="font-display font-600 text-xl mt-3 text-paper">Surface Finishing</h3>
+        <p class="mt-2 text-sm text-paper/50 leading-relaxed">Anodizing, powder coat, black oxide, zinc plating.</p>
+      </div>
+      <div class="bg-graphite p-7">
+        <p class="font-mono text-xs text-safety">04</p>
+        <h3 class="font-display font-600 text-xl mt-3 text-paper">In-House QC Lab</h3>
+        <p class="mt-2 text-sm text-paper/50 leading-relaxed">CMM inspection, hardness testing, material certs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs" class="py-20">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid sm:grid-cols-4 gap-8 text-center">
+    <div>
+      <p class="font-display text-3xl font-700 text-graphite">ISO 9001</p>
+      <p class="font-mono text-[11px] tracking-widest uppercase text-graphite/40 mt-1">Quality Management</p>
+    </div>
+    <div>
+      <p class="font-display text-3xl font-700 text-graphite">CE / RoHS</p>
+      <p class="font-mono text-[11px] tracking-widest uppercase text-graphite/40 mt-1">Export Compliant</p>
+    </div>
+    <div>
+      <p class="font-display text-3xl font-700 text-graphite">±0.005mm</p>
+      <p class="font-mono text-[11px] tracking-widest uppercase text-graphite/40 mt-1">Machining Tolerance</p>
+    </div>
+    <div>
+      <p class="font-display text-3xl font-700 text-graphite">100%</p>
+      <p class="font-mono text-[11px] tracking-widest uppercase text-graphite/40 mt-1">Batches CMM Inspected</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 bg-graphite blueprint-dark">
+  <div class="max-w-4xl mx-auto px-6 lg:px-10 text-center">
+    <h2 class="font-display font-700 text-4xl sm:text-5xl text-paper">Need a part quoted today?</h2>
+    <p class="mt-4 text-paper/50 max-w-xl mx-auto">Send us a drawing, a sample, or just a part number — we'll come back with pricing, lead time, and a spec sheet.</p>
+    <a href="https://wa.me/919484464841" target="_blank" rel="noopener"
+       class="mt-8 inline-flex items-center gap-2 bg-safety text-white font-semibold px-8 py-4 rounded hover:bg-safety-dark transition text-lg">
+      Request a Quote on WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer class="border-t border-graphite/10 py-10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="font-display font-700 text-graphite text-lg">PRECISION <span class="text-safety">ENGINEERING</span></p>
+    <p class="text-sm text-graphite/40">© 2026 Precision Engineering Pvt. Ltd. — Sample site by GenzSoft.</p>
+  </div>
+</footer>
+
+<script>
+const ICONS = {
+  shaft: `<svg viewBox="0 0 120 120" fill="none" class="part-icon" stroke-width="2"><rect x="20" y="50" width="80" height="20" rx="2"/><rect x="8" y="55" width="12" height="10"/><rect x="100" y="55" width="12" height="10"/><line x1="45" y1="50" x2="45" y2="70"/><line x1="75" y1="50" x2="75" y2="70"/></svg>`,
+  bearing: `<svg viewBox="0 0 120 120" fill="none" class="part-icon" stroke-width="2"><circle cx="60" cy="60" r="42"/><circle cx="60" cy="60" r="22"/><circle cx="60" cy="18" r="6"/><circle cx="94" cy="39" r="6"/><circle cx="94" cy="81" r="6"/><circle cx="60" cy="102" r="6"/><circle cx="26" cy="81" r="6"/><circle cx="26" cy="39" r="6"/></svg>`,
+  valve: `<svg viewBox="0 0 120 120" fill="none" class="part-icon" stroke-width="2"><rect x="30" y="45" width="60" height="30" rx="3"/><rect x="18" y="40" width="14" height="40"/><rect x="88" y="40" width="14" height="40"/><line x1="60" y1="45" x2="60" y2="20"/><line x1="45" y1="20" x2="75" y2="20"/></svg>`,
+  gear: `<svg viewBox="0 0 120 120" fill="none" class="part-icon" stroke-width="2"><circle cx="60" cy="60" r="24"/><circle cx="60" cy="60" r="8"/><g>
+    <rect x="56" y="10" width="8" height="14"/><rect x="56" y="96" width="8" height="14"/>
+    <rect x="10" y="56" width="14" height="8"/><rect x="96" y="56" width="14" height="8"/>
+    <rect x="24" y="24" width="8" height="14" transform="rotate(45 28 31)"/>
+    <rect x="88" y="24" width="8" height="14" transform="rotate(-45 92 31)"/>
+    <rect x="24" y="82" width="8" height="14" transform="rotate(-45 28 89)"/>
+    <rect x="88" y="82" width="8" height="14" transform="rotate(45 92 89)"/>
+  </g></svg>`,
+  bracket: `<svg viewBox="0 0 120 120" fill="none" class="part-icon" stroke-width="2"><path d="M25 20 H45 V80 H95 V100 H25 Z"/><circle cx="35" cy="30" r="4"/><circle cx="85" cy="90" r="4"/></svg>`,
+  pipe: `<svg viewBox="0 0 120 120" fill="none" class="part-icon" stroke-width="2"><path d="M20 40 H55 A25 25 0 0 1 80 65 V100"/><circle cx="20" cy="40" r="0" /><rect x="10" y="30" width="12" height="20"/><rect x="70" y="90" width="20" height="12"/></svg>`,
+  enclosure: `<svg viewBox="0 0 120 120" fill="none" class="part-icon" stroke-width="2"><rect x="20" y="25" width="80" height="70" rx="3"/><line x1="35" y1="40" x2="35" y2="80"/><line x1="45" y1="40" x2="45" y2="80"/><line x1="55" y1="40" x2="55" y2="80"/><circle cx="85" cy="60" r="8"/></svg>`,
+  fastener: `<svg viewBox="0 0 120 120" fill="none" class="part-icon" stroke-width="2"><polygon points="60,15 82,28 82,54 60,67 38,54 38,28"/><rect x="52" y="67" width="16" height="38"/><line x1="46" y1="90" x2="74" y2="90"/></svg>`
+};
+
+const PRODUCTS = [
+  {
+    cat:'shafts', icon:'shaft', part:'PE-SH-2240',
+    name:'Precision Ground Shaft', tagline:'Case-hardened steel, keyway machined',
+    material:'EN8 Steel, case-hardened', tolerance:'±0.01mm (h6 fit)', dims:'Ø22mm × 400mm',
+    finish:'Ground & black oxide', cert:'ISO 9001, material test cert included', use:'Conveyor drives, gearbox input shafts'
+  },
+  {
+    cat:'shafts', icon:'bearing', part:'PE-BR-6204',
+    name:'Sealed Ball Bearing Unit', tagline:'Double-shielded, pillow block housing',
+    material:'Chrome steel, cast iron housing', tolerance:'ABEC-3', dims:'20mm bore, 47mm OD',
+    finish:'Zinc-plated housing', cert:'ISO 9001, CE marked', use:'Pumps, fans, light conveyor loads'
+  },
+  {
+    cat:'valves', icon:'valve', part:'PE-VL-1050',
+    name:'Hydraulic Control Valve', tagline:'2-way directional, manual override',
+    material:'Ductile iron body, stainless spool', tolerance:'350 bar rated', dims:'1" BSP, 120mm length',
+    finish:'Phosphate coated', cert:'ISO 9001, pressure-tested per unit', use:'Hydraulic power packs, presses'
+  },
+  {
+    cat:'valves', icon:'pipe', part:'PE-FT-3390',
+    name:'Forged Pipe Elbow Fitting', tagline:'90° elbow, threaded both ends',
+    material:'Carbon steel, forged', tolerance:'Class 3000', dims:'1.5" NB',
+    finish:'Hot-dip galvanized', cert:'ISO 9001, ASTM A105 material', use:'Industrial piping, compressed air lines'
+  },
+  {
+    cat:'gears', icon:'gear', part:'PE-GR-4415',
+    name:'Spur Gear, 20 Teeth', tagline:'Hobbed & induction hardened',
+    material:'EN9 Steel', tolerance:'DIN 6 accuracy grade', dims:'Module 3, Ø63mm PCD',
+    finish:'Induction hardened teeth', cert:'ISO 9001, hardness test cert', use:'Gearboxes, transmission assemblies'
+  },
+  {
+    cat:'gears', icon:'bracket', part:'PE-BK-1102',
+    name:'Heavy-Duty L-Bracket', tagline:'Load-rated mounting bracket',
+    material:'Mild steel, 6mm thick', tolerance:'±0.1mm', dims:'80mm × 80mm × 60mm',
+    finish:'Powder coated (RAL 7016)', cert:'ISO 9001', use:'Motor mounts, structural framing'
+  },
+  {
+    cat:'fabrication', icon:'enclosure', part:'PE-EN-2201',
+    name:'Sheet Metal Control Enclosure', tagline:'IP54 rated, vented, powder coated',
+    material:'CRCA sheet, 1.6mm', tolerance:'±0.2mm', dims:'400mm × 300mm × 200mm',
+    finish:'Powder coated, laser-cut vents', cert:'ISO 9001, IP54 tested', use:'Electrical panels, control cabinets'
+  },
+  {
+    cat:'fabrication', icon:'fastener', part:'PE-FS-0876',
+    name:'Custom Hex Machined Insert', tagline:'Made-to-drawing, brass or steel',
+    material:'Brass / EN8 steel (customer choice)', tolerance:'±0.02mm', dims:'M10 thread, 25mm length',
+    finish:'Nickel plated (optional)', cert:'ISO 9001, dimensional report per batch', use:'Custom OEM assemblies'
+  }
+];
+
+const grid = document.getElementById('product-grid');
+
+function cardHTML(p, i){
+  return `
+  <div class="card crop-marks relative bg-white rounded border border-graphite/10 hover:border-safety/40 hover:shadow-xl hover:shadow-graphite/5 transition" data-cat="${p.cat}">
+    <div class="p-6">
+      <div class="flex items-start justify-between">
+        <div class="w-14 h-14 rounded bg-paper flex items-center justify-center">${ICONS[p.icon]}</div>
+        <span class="font-mono text-[11px] text-graphite/40 mt-1">${p.part}</span>
+      </div>
+      <h3 class="font-display font-600 text-2xl mt-5 text-graphite leading-none">${p.name}</h3>
+      <p class="mt-2 text-sm text-graphite/55 leading-relaxed">${p.tagline}</p>
+
+      <button class="card-toggle mt-5 w-full flex items-center justify-between text-sm font-semibold text-safety border-t border-graphite/10 pt-4">
+        <span>View spec sheet</span>
+        <span class="rotate-open text-lg leading-none">+</span>
+      </button>
+
+      <div class="spec-panel">
+        <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-xs font-mono">
+          <div><dt class="text-graphite/40 uppercase tracking-wide">Material</dt><dd class="mt-1 text-graphite">${p.material}</dd></div>
+          <div><dt class="text-graphite/40 uppercase tracking-wide">Tolerance</dt><dd class="mt-1 text-graphite">${p.tolerance}</dd></div>
+          <div><dt class="text-graphite/40 uppercase tracking-wide">Dimensions</dt><dd class="mt-1 text-graphite">${p.dims}</dd></div>
+          <div><dt class="text-graphite/40 uppercase tracking-wide">Finish</dt><dd class="mt-1 text-graphite">${p.finish}</dd></div>
+          <div class="col-span-2"><dt class="text-graphite/40 uppercase tracking-wide">Certification</dt><dd class="mt-1 text-graphite">${p.cert}</dd></div>
+          <div class="col-span-2"><dt class="text-graphite/40 uppercase tracking-wide">Typical Use</dt><dd class="mt-1 text-graphite">${p.use}</dd></div>
+        </dl>
+        <a href="https://wa.me/919484464841?text=Quote%20request%20for%20${encodeURIComponent(p.part)}" target="_blank" rel="noopener"
+           class="mt-5 inline-flex items-center gap-2 bg-graphite text-paper text-xs font-semibold px-4 py-2.5 rounded hover:bg-safety transition font-sans">
+          Request Quote for ${p.part}
+        </a>
+      </div>
+    </div>
+  </div>`;
+}
+
+function render(filter){
+  grid.innerHTML = PRODUCTS
+    .filter(p => filter === 'all' || p.cat === filter)
+    .map(cardHTML)
+    .join('');
+
+  grid.querySelectorAll('.card-toggle').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const panel = btn.nextElementSibling;
+      const icon = btn.querySelector('.rotate-open');
+      const isOpen = panel.classList.contains('open');
+      panel.classList.toggle('open');
+      icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(45deg)';
+    });
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    render(btn.dataset.filter);
+  });
+});
+
+render('all');
+</script>
+
+</body>
+</html>
